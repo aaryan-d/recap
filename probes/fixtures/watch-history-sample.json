@@ -1,0 +1,75 @@
+[
+  {
+    "header": "YouTube Music",
+    "title": "Watched SAMPLE TRACK ONE (synthetic fixture - not real data)",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTH000001",
+    "subtitles": [
+      {
+        "name": "Sample Artist One - Topic",
+        "url": "https://music.youtube.com/channel/UCSYNTH0000000000001"
+      }
+    ],
+    "time": "2026-01-05T18:22:10.000Z",
+    "products": ["YouTube"],
+    "activityControls": ["YouTube watch history"]
+  },
+  {
+    "header": "YouTube Music",
+    "title": "Watched SAMPLE TRACK TWO (synthetic fixture - not real data)",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTH000002",
+    "subtitles": [
+      {
+        "name": "Sample Artist Two - Topic",
+        "url": "https://music.youtube.com/channel/UCSYNTH0000000000002"
+      }
+    ],
+    "time": "2026-06-14T09:03:00.000Z",
+    "products": ["YouTube"],
+    "activityControls": ["YouTube watch history"]
+  },
+  {
+    "header": "YouTube Music",
+    "title": "Watched SAMPLE TRACK THREE (synthetic fixture - not real data)",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTH000003",
+    "subtitles": [
+      {
+        "name": "Sample Artist Three - Topic",
+        "url": "https://music.youtube.com/channel/UCSYNTH0000000000003"
+      }
+    ],
+    "time": "2026-08-02T21:45:33.000Z",
+    "products": ["YouTube"],
+    "activityControls": ["YouTube watch history"]
+  },
+  {
+    "header": "YouTube Music",
+    "title": "Watched a video that has been removed",
+    "titleUrl": "",
+    "time": "2026-09-30T12:00:00.000Z",
+    "products": ["YouTube"],
+    "activityControls": ["YouTube watch history"]
+  },
+  {
+    "header": "YouTube",
+    "title": "Watched SAMPLE regular video (synthetic fixture - not real data)",
+    "titleUrl": "https://www.youtube.com/watch?v=SYNTH000005",
+    "subtitles": [
+      {
+        "name": "Sample Channel",
+        "url": "https://www.youtube.com/channel/UCSYNTH0000000000005"
+      }
+    ],
+    "time": "2026-03-11T16:20:00.000Z",
+    "products": ["YouTube"],
+    "activityControls": ["YouTube watch history"]
+  },
+  {
+    "header": "YouTube",
+    "title": "Watched SAMPLE ad-supported video (synthetic fixture - not real data)",
+    "titleUrl": "https://www.youtube.com/watch?v=SYNTH000006",
+    "time": "2026-10-21T08:15:00.000Z",
+    "products": ["YouTube"],
+    "details": ["From Google Ads"],
+    "activityControls": ["YouTube watch history", "Web & App Activity"]
+  }
+]
