@@ -1,0 +1,52 @@
+[
+  {
+    "_comment": "SYNTHETIC FIXTURE — fake Google Takeout watch-history.json entries (docs/research-validation.md §2.D). Not a real capture. No duration field anywhere — by design.",
+    "header": "YouTube Music",
+    "title": "Watched SYNTHETIC Takeout One",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTHVID00010",
+    "subtitles": [{"name": "SYNTHETIC Artist G - Topic"}],
+    "time": "2024-06-15T18:30:00.000Z",
+    "products": "YouTube Music"
+  },
+  {
+    "header": "YouTube Music",
+    "title": "Watched SYNTHETIC Takeout Two",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTHVID00011",
+    "subtitles": [{"name": "SYNTHETIC Artist H - Topic"}],
+    "time": "2024-07-20T09:15:00.000Z",
+    "products": "YouTube Music"
+  },
+  {
+    "_comment": "Year-boundary case: 2025-01-01T04:30Z is 2024-12-31 23:30 in America/New_York.",
+    "header": "YouTube Music",
+    "title": "Watched SYNTHETIC Takeout Three",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTHVID00012",
+    "subtitles": [],
+    "time": "2025-01-01T04:30:00.000Z",
+    "products": "YouTube Music"
+  },
+  {
+    "_comment": "Non-YTM: ordinary YouTube activity — must be rejected by the header filter.",
+    "header": "YouTube",
+    "title": "Watched SYNTHETIC Ordinary Video",
+    "titleUrl": "https://www.youtube.com/watch?v=SYNTHVID00013",
+    "time": "2024-08-01T12:00:00.000Z",
+    "products": "YouTube"
+  },
+  {
+    "_comment": "Ad-marked entry — must be rejected.",
+    "header": "YouTube Music",
+    "title": "Watched SYNTHETIC Ad Placement",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTHVID00014",
+    "time": "2024-09-01T12:00:00.000Z",
+    "details": ["From Google Ads"],
+    "products": "YouTube Music"
+  },
+  {
+    "_comment": "Malformed: missing 'time' — must be rejected.",
+    "header": "YouTube Music",
+    "title": "Watched SYNTHETIC Malformed Entry",
+    "titleUrl": "https://music.youtube.com/watch?v=SYNTHVID00015",
+    "products": "YouTube Music"
+  }
+]

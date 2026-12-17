@@ -1,0 +1,78 @@
+{
+  "_comment": "SYNTHETIC FIXTURE — fake data shaped after the documented Tautulli get_history response (docs/research-validation.md §2.A). Not a real capture. Includes: numbers-as-strings, HTML-escaped title, old 'duration' field name, missing artist, missing duration.",
+  "response": {
+    "data": {
+      "rows": [
+        {
+          "row_id": 101,
+          "rating_key": "9001",
+          "title": "SYNTHETIC Track One",
+          "parent_title": "SYNTHETIC Artist A",
+          "grandparent_title": "SYNTHETIC Album X",
+          "full_title": "SYNTHETIC Artist A - SYNTHETIC Album X - SYNTHETIC Track One",
+          "play_duration": "213",
+          "percent_complete": "100",
+          "player": "Plexamp",
+          "product": "Plexamp",
+          "platform": "Android",
+          "transcode_decision": "downmix",
+          "friendly_name": "synthetic-user",
+          "media_type": "track",
+          "started": 1735747800,
+          "stopped": 1735748013,
+          "date": "2025-01-01 16:10:00"
+        },
+        {
+          "_comment": "Legitimate repeat play: same artist/title, different row_id and timestamp. Must SURVIVE dedupe.",
+          "row_id": 102,
+          "rating_key": "9001",
+          "title": "SYNTHETIC Track One",
+          "parent_title": "SYNTHETIC Artist A",
+          "grandparent_title": "SYNTHETIC Album X",
+          "play_duration": 213,
+          "percent_complete": 100,
+          "player": "Plex Web",
+          "product": "Plex",
+          "platform": "Windows",
+          "friendly_name": "synthetic-user",
+          "media_type": "track",
+          "started": 1735834200,
+          "date": "2025-01-02 16:10:00"
+        },
+        {
+          "_comment": "Edge cases: HTML-escaped title, MISSING artist (parent_title), old 'duration' field name as string, no completion.",
+          "row_id": 103,
+          "rating_key": "9003",
+          "title": "SYNTHETIC &amp; Escape",
+          "parent_title": "",
+          "grandparent_title": "",
+          "duration": "180",
+          "play_duration": "",
+          "percent_complete": "",
+          "player": "Plexamp",
+          "product": "Plexamp",
+          "platform": "iOS",
+          "friendly_name": "synthetic-user",
+          "media_type": "track",
+          "started": 1735920600,
+          "date": "2025-01-03 16:10:00"
+        },
+        {
+          "_comment": "No duration field at all — duration must stay NULL, provenance NULL, never imputed.",
+          "row_id": 104,
+          "rating_key": "9004",
+          "title": "SYNTHETIC No Duration",
+          "parent_title": "SYNTHETIC Artist B",
+          "grandparent_title": "SYNTHETIC Album Y",
+          "player": "Plexamp",
+          "product": "Plexamp",
+          "platform": "Android",
+          "friendly_name": "synthetic-user",
+          "media_type": "track",
+          "started": 1736007000,
+          "date": "2025-01-04 16:10:00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "_comment": "SYNTHETIC FIXTURE — fake ytmusicapi get_history() item shape (docs/research-validation.md §2.C). Not a real capture. Item 1: ISO 'played' + canonical duration_seconds supplied by source.",
+    "videoId": "SYNTHVID00001",
+    "title": "SYNTHETIC YTM Song",
+    "artists": [{"name": "SYNTHETIC Artist D"}],
+    "album": {"title": "SYNTHETIC YTM Album"},
+    "played": "2026-11-05T10:00:00Z",
+    "duration_seconds": 200
+  },
+  {
+    "_comment": "Item 2: 'played' is a shelf LABEL, not a timestamp → started_at_utc must stay None (raw stored, no play_event).",
+    "videoId": "SYNTHVID00002",
+    "title": "SYNTHETIC Shelf Label",
+    "artists": [{"name": "SYNTHETIC Artist E"}],
+    "played": "Today"
+  },
+  {
+    "_comment": "Item 3: timestamp present but NO duration → duration NULL, provenance NULL. 'estimated' is forbidden.",
+    "videoId": "SYNTHVID00003",
+    "title": "SYNTHETIC No Duration YTM",
+    "artists": [{"name": "SYNTHETIC Artist F"}],
+    "played": "2026-11-06T12:00:00Z"
+  }
+]

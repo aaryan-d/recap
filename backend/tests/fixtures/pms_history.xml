@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC FIXTURE — fake data shaped after the documented PMS
+     /status/sessions/history/all XML MediaContainer response
+     (docs/research-validation.md §2.B). Not a real capture.
+     PMS history rows have NO duration/completion attributes — by design. -->
+<MediaContainer totalSize="3" size="3">
+  <Metadata ratingKey="9001" historyKey="/status/sessions/history/501" librarySectionID="3"
+            title="SYNTHETIC Track One" parentTitle="SYNTHETIC Artist A"
+            grandparentTitle="SYNTHETIC Album X" type="track" viewedAt="1735747800"
+            accountID="1" deviceID="synthetic-device" />
+  <Metadata ratingKey="9005" historyKey="/status/sessions/history/502" librarySectionID="3"
+            title="SYNTHETIC PMS Only" parentTitle="SYNTHETIC Artist C"
+            grandparentTitle="SYNTHETIC Album Z" type="track" viewedAt="1735834200"
+            accountID="1" deviceID="synthetic-device" />
+  <Metadata ratingKey="9006" historyKey="/status/sessions/history/503" librarySectionID="2"
+            title="SYNTHETIC Movie (must be filtered out)" type="movie" viewedAt="1735920600"
+            accountID="1" deviceID="synthetic-device" />
+</MediaContainer>
