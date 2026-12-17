@@ -1,4 +1,4 @@
-"""FastAPI app: health check + M3 read API.
+"""FastAPI app: health check + M3 read API + M4 artwork proxy.
 
 Endpoints (all read-only; no credentials or secrets in any response):
   GET /api/health            liveness
@@ -6,22 +6,41 @@ Endpoints (all read-only; no credentials or secrets in any response):
   GET /api/year/{y}/summary  the persisted stats snapshot (NOT recomputed)
   GET /api/stats/coverage    honest coverage label from the latest snapshot
   GET /api/plays             play events for a year, optional source filter
+                             (each play carries provider_item_id + artwork_url)
+  GET /api/artwork/{id}      artwork proxy: Plex images fetched server-side
+                             with X-Plex-Token (never exposed); YTM sources
+                             redirect to the public YouTube thumbnail;
+                             missing/unavailable artwork -> SVG placeholder.
 
 The profile is resolved as the first (and, for a single-user self-hosted
 app, only) profile row. Snapshot reads come from yearly_recaps — revisiting
 a year never depends on live DB state (technical-decisions.md §10).
+
+When frontend/dist exists (production build), it is mounted at "/" AFTER
+the API routes, so /api/* is never shadowed by the static catch-all.
 """
 
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
+from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.artwork import (
+    PLACEHOLDER_MEDIA_TYPE,
+    PLACEHOLDER_SVG,
+    artwork_url_for,
+    get_artwork_service,
+    validate_provider_item_id,
+    ytm_thumbnail_url,
+)
 from app.db import make_session_factory
-from app.models import PlayEvent, Profile, YearlyRecap
+from app.models import SOURCE_TYPES, PlayEvent, Profile, YearlyRecap
 from app.stats.snapshot import list_year_snapshots, read_snapshot
 from app.timeutil import year_bounds_utc
 
@@ -160,6 +179,12 @@ def list_plays(
                 "id": p.id,
                 "started_at_utc": p.started_at_utc.isoformat(),
                 "source_type": p.source_type,
+                # Provider identity: YouTube videoId (ytmusicapi/takeout) or
+                # Plex rating_key (tautulli/pms).
+                "provider_item_id": p.provider_item_id,
+                # artwork_url: YTM -> public thumbnail; Plex -> backend proxy
+                # (token never exposed); null when no provider_item_id.
+                "artwork_url": artwork_url_for(p.source_type, p.provider_item_id),
                 "title": p.title,
                 "artist": p.artist,
                 "album": p.album,
@@ -171,3 +196,46 @@ def list_plays(
             for p in rows
         ],
     }
+
+
+@app.get("/api/artwork/{provider_item_id}")
+def artwork(
+    provider_item_id: str,
+    source: str = Query(
+        ..., description="source_type of the play (tautulli/pms/ytmusicapi/takeout)"
+    ),
+    service=Depends(get_artwork_service),
+) -> Response:
+    """Artwork proxy (M4). Plex images are fetched server-side with the
+    X-Plex-Token header — the token never appears in a URL, a log line, or
+    any response. YTM sources redirect to the public YouTube thumbnail.
+    Missing artwork / no credentials / fetch failure -> SVG placeholder."""
+    if source not in SOURCE_TYPES:
+        raise HTTPException(status_code=400, detail="unknown source")
+    if not validate_provider_item_id(provider_item_id):
+        raise HTTPException(status_code=400, detail="invalid provider_item_id")
+
+    if source in ("ytmusicapi", "takeout"):
+        # Public thumbnail URL — no credentials involved.
+        return RedirectResponse(ytm_thumbnail_url(provider_item_id), status_code=302)
+
+    headers = {
+        "Cache-Control": "public, max-age=86400",
+        "X-Content-Type-Options": "nosniff",
+    }
+    fetched = service.fetch_plex_artwork(provider_item_id)
+    if fetched is None:
+        return Response(
+            content=PLACEHOLDER_SVG,
+            media_type=PLACEHOLDER_MEDIA_TYPE,
+            headers=headers,
+        )
+    data, content_type = fetched
+    return Response(content=data, media_type=content_type, headers=headers)
+
+
+# Serve the built frontend (Vite dist) when present. Mounted LAST so the
+# /api/* routes above always match first (StaticFiles must not shadow them).
+_FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _FRONTEND_DIST.is_dir():
+    app.mount("/", StaticFiles(directory=str(_FRONTEND_DIST), html=True), name="frontend")

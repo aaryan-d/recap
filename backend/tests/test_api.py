@@ -19,6 +19,8 @@ EXPECTED_PLAY_KEYS = {
     "id",
     "started_at_utc",
     "source_type",
+    "provider_item_id",
+    "artwork_url",
     "title",
     "artist",
     "album",

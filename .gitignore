@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+.artwork_cache/
 
 # Node
 node_modules/
