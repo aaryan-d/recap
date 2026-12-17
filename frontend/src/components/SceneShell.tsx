@@ -1,28 +1,40 @@
-// Shared layout wrapper for recap scenes: kicker label + heading + content.
+// Shared full-screen page wrapper for recap scenes: decorative magenta
+// backdrop + kicker label + chunky heading + content. The page fills the
+// viewport; content is vertically centered when it fits and scrolls safely
+// when it doesn't (margin-block:auto centering never clips the top).
 
 import type { ReactNode } from "react";
+import { RibbonBackdrop } from "./RibbonBackdrop";
 
 interface SceneShellProps {
   kicker: string;
   heading: string;
   children: ReactNode;
-  /** "center" for title-card style scenes (opening/closing). */
-  variant?: "default" | "center";
+  /** Backdrop composition index (0–8) — varied per scene. */
+  backdrop?: number;
+  /** "center" centers the content column (title-card style scenes). */
+  align?: "start" | "center";
 }
 
 export function SceneShell({
   kicker,
   heading,
   children,
-  variant = "default",
+  backdrop = 0,
+  align = "start",
 }: SceneShellProps) {
   return (
     <div
-      className={`scene-body${variant === "center" ? " scene-body--center" : ""}`}
+      className={`scene-page scene-page--dark${align === "center" ? " scene-page--center" : ""}`}
     >
-      <p className="scene-kicker">{kicker}</p>
-      <h2 className="scene-heading">{heading}</h2>
-      <div className="scene-content">{children}</div>
+      <RibbonBackdrop variant={backdrop} />
+      <div className="scene-body">
+        <div className="scene-inner">
+          <p className="scene-kicker">{kicker}</p>
+          <h2 className="scene-heading">{heading}</h2>
+          <div className="scene-content">{children}</div>
+        </div>
+      </div>
     </div>
   );
 }

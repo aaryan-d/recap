@@ -25,7 +25,11 @@ export function MonthlyScene({ data }: SceneProps) {
   );
 
   return (
-    <SceneShell kicker="Monthly pattern" heading="How the year moved">
+    <SceneShell
+      kicker="Monthly pattern"
+      heading="How the year moved"
+      backdrop={5}
+    >
       <div className="metric-toggle" role="group" aria-label="Chart metric">
         <button
           type="button"

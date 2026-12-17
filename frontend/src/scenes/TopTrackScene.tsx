@@ -14,7 +14,11 @@ export function TopTrackScene({ data }: SceneProps) {
 
   if (!track) {
     return (
-      <SceneShell kicker="Track of the year" heading="No track data">
+      <SceneShell
+        kicker="Track of the year"
+        heading="No track data"
+        backdrop={3}
+      >
         <p className="empty-note">
           No plays qualified for the ranking this year (short listens are
           excluded from rankings but still count toward totals).
@@ -27,7 +31,11 @@ export function TopTrackScene({ data }: SceneProps) {
   const artistLabel = track.artist ?? "Unknown artist";
 
   return (
-    <SceneShell kicker="Track of the year" heading={track.title}>
+    <SceneShell
+      kicker="Track of the year"
+      heading={track.title}
+      backdrop={3}
+    >
       <div className="track-hero">
         <Artwork
           url={ref?.artworkUrl ?? null}

@@ -1,24 +1,42 @@
-// The reusable scene player: loads the persisted snapshot + play rows for
-// one year, then steps through SCENES with Framer Motion transitions.
+// Full-screen click-through story player: loads the persisted snapshot +
+// play rows for one year, then steps through SCENES as full-viewport pages.
+//
+// Navigation — all three coexist:
+// - click / tap anywhere on the page advances to the next page (interactive
+//   elements inside a scene are excluded via a closest() hit test, so Play
+//   buttons, links and the metric toggle never trigger an advance)
+// - keyboard: ← / → (prev/next), Home / End (first/last scene)
+// - explicit Prev / Next buttons + labelled nav dots
 //
 // Accessibility:
-// - keyboard: ← / → (prev/next), Home / End (first/last scene)
 // - focus management: focus moves to the scene region on every change
 // - ARIA: each scene is a labelled slide; a polite live region announces
 //   scene changes; nav dots are labelled buttons with aria-current.
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { fetchAllPlays, fetchYearSummary } from "../api";
 import type { PlayRow, YearSummary } from "../api";
 import { buildRecapData } from "../recapData";
 import { SCENES } from "../scenes";
 
+// Full-page slide: the whole viewport moves in/out like a story page.
 const sceneVariants = {
-  enter: (direction: number) => ({ opacity: 0, x: direction > 0 ? 56 : -56 }),
+  enter: (direction: number) => ({
+    opacity: 0,
+    x: direction > 0 ? "100%" : "-100%",
+  }),
   center: { opacity: 1, x: 0 },
-  exit: (direction: number) => ({ opacity: 0, x: direction < 0 ? 56 : -56 }),
+  exit: (direction: number) => ({
+    opacity: 0,
+    x: direction < 0 ? "100%" : "-100%",
+  }),
 };
+
+/** Elements inside a scene that must NOT trigger click-to-advance. */
+const NO_ADVANCE_SELECTOR =
+  "button, a, input, select, textarea, summary, label, [data-no-advance]";
 
 interface RecapPlayerProps {
   year: number;
@@ -82,6 +100,18 @@ export function RecapPlayer({ year, onExit }: RecapPlayerProps) {
       setIndex(target);
     },
     [index],
+  );
+
+  // Click-to-advance: any tap/click on the current page moves to the next
+  // scene, unless it landed on an interactive element inside the scene.
+  const handleStageClick = useCallback(
+    (event: MouseEvent<HTMLDivElement>) => {
+      const target = event.target as HTMLElement | null;
+      if (target && target.closest(NO_ADVANCE_SELECTOR)) return;
+      if (index >= SCENES.length - 1) return;
+      handleNext();
+    },
+    [index, handleNext],
   );
 
   // Keyboard navigation (ignored while typing or when modifiers are held).
@@ -151,29 +181,16 @@ export function RecapPlayer({ year, onExit }: RecapPlayerProps) {
 
   const scene = SCENES[index];
   const Scene = scene.Component;
+  const isLast = index === SCENES.length - 1;
 
   return (
-    <div className="player">
+    <div className={`player player--${scene.theme}`}>
       <h1 className="sr-only">
         Year in Review {year} — recap player
       </h1>
 
-      <header className="player-top">
-        <button type="button" className="btn btn-ghost" onClick={onExit}>
-          ← All years
-        </button>
-        <p className="player-brand">Year in Review · {year}</p>
-        <p className="player-counter" aria-hidden="true">
-          {index + 1} / {SCENES.length}
-        </p>
-      </header>
-
-      <p className="sr-only" role="status" aria-live="polite">
-        Scene {index + 1} of {SCENES.length}: {scene.navLabel}
-      </p>
-
-      <div className="stage">
-        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+      <div className="stage" onClick={handleStageClick}>
+        <AnimatePresence initial={false} custom={direction}>
           <motion.section
             key={scene.id}
             ref={sceneRef}
@@ -188,7 +205,7 @@ export function RecapPlayer({ year, onExit }: RecapPlayerProps) {
             animate="center"
             exit="exit"
             transition={{
-              duration: reducedMotion ? 0.15 : 0.35,
+              duration: reducedMotion ? 0.15 : 0.4,
               ease: "easeOut",
             }}
           >
@@ -196,6 +213,20 @@ export function RecapPlayer({ year, onExit }: RecapPlayerProps) {
           </motion.section>
         </AnimatePresence>
       </div>
+
+      <header className="player-top">
+        <button type="button" className="btn btn-ghost" onClick={onExit}>
+          ← All years
+        </button>
+        <p className="player-brand">Year in Review · {year}</p>
+        <p className="player-counter" aria-hidden="true">
+          {index + 1} / {SCENES.length}
+        </p>
+      </header>
+
+      <p className="tap-hint" aria-hidden="true">
+        {isLast ? "The end · ← to revisit" : "Tap anywhere to continue →"}
+      </p>
 
       <nav className="player-nav" aria-label="Recap scenes">
         <button
@@ -223,11 +254,15 @@ export function RecapPlayer({ year, onExit }: RecapPlayerProps) {
           type="button"
           className="btn"
           onClick={handleNext}
-          disabled={index === SCENES.length - 1}
+          disabled={isLast}
         >
           Next →
         </button>
       </nav>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        Scene {index + 1} of {SCENES.length}: {scene.navLabel}
+      </p>
     </div>
   );
 }

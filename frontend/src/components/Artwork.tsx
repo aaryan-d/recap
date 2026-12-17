@@ -12,10 +12,10 @@ export function ArtworkPlaceholder() {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="300" height="300" fill="#1a1f33" />
-      <circle cx="138" cy="196" r="36" fill="#3a4266" />
-      <rect x="166" y="66" width="14" height="130" rx="7" fill="#3a4266" />
-      <path d="M180 66 l56 16 v26 l-56 -16 z" fill="#3a4266" />
+      <rect width="300" height="300" fill="#ffd7ec" />
+      <circle cx="138" cy="196" r="36" fill="#ff2d95" />
+      <rect x="166" y="66" width="14" height="130" rx="7" fill="#e0177a" />
+      <path d="M180 66 l56 16 v26 l-56 -16 z" fill="#e0177a" />
     </svg>
   );
 }

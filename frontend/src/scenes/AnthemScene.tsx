@@ -13,7 +13,11 @@ export function AnthemScene({ data }: SceneProps) {
 
   if (!anthem) {
     return (
-      <SceneShell kicker="Your anthem" heading="No replays recorded">
+      <SceneShell
+        kicker="Your anthem"
+        heading="No replays recorded"
+        backdrop={7}
+      >
         <p className="empty-note">
           There are no play events for this year to crown an anthem.
         </p>
@@ -27,6 +31,7 @@ export function AnthemScene({ data }: SceneProps) {
     <SceneShell
       kicker="Your anthem"
       heading="The one you couldn't stop playing"
+      backdrop={7}
     >
       <div className="anthem-hero">
         <Artwork

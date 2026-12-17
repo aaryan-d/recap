@@ -13,14 +13,20 @@ export function OverviewScene({ data }: SceneProps) {
   const activeMonths = shape.filter((t) => t.plays > 0).length;
 
   return (
-    <SceneShell kicker="Overview" heading={`The shape of ${stats.year}`}>
+    <SceneShell
+      kicker="Overview"
+      heading={`The shape of ${stats.year}`}
+      backdrop={1}
+    >
       <div className="stat-cards">
         <div className="stat-card">
           <p className="stat-value">{formatCount(stats.total_plays)}</p>
           <p className="stat-label">plays</p>
         </div>
         <div className="stat-card">
-          <p className="stat-value">{formatCount(Math.round(stats.listening_minutes))}</p>
+          <p className="stat-value">
+            {formatCount(Math.round(stats.listening_minutes))}
+          </p>
           <p className="stat-label">listening minutes</p>
         </div>
         <div className="stat-card">

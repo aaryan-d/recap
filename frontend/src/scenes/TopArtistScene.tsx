@@ -10,7 +10,7 @@ export function TopArtistScene({ data }: SceneProps) {
 
   if (top_artists.length === 0) {
     return (
-      <SceneShell kicker="Top artist" heading="No artist data">
+      <SceneShell kicker="Top artist" heading="No artist data" backdrop={2}>
         <p className="empty-note">
           No artist could be attributed to this year's plays.
         </p>
@@ -21,7 +21,11 @@ export function TopArtistScene({ data }: SceneProps) {
   const [first, ...rest] = top_artists;
 
   return (
-    <SceneShell kicker="Top artist" heading="Your most-played artist">
+    <SceneShell
+      kicker="Top artist"
+      heading="Your most-played artist"
+      backdrop={2}
+    >
       <motion.div
         className="artist-hero"
         initial={{ opacity: 0, y: 14 }}

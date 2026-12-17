@@ -13,7 +13,7 @@ export function TopAlbumsScene({ data }: SceneProps) {
 
   if (albums.length === 0) {
     return (
-      <SceneShell kicker="Top albums" heading="No album data">
+      <SceneShell kicker="Top albums" heading="No album data" backdrop={4}>
         <p className="empty-note">
           No album metadata was recorded for this year's plays.
         </p>
@@ -22,7 +22,11 @@ export function TopAlbumsScene({ data }: SceneProps) {
   }
 
   return (
-    <SceneShell kicker="Top albums" heading="Records you kept returning to">
+    <SceneShell
+      kicker="Top albums"
+      heading="Records you kept returning to"
+      backdrop={4}
+    >
       <ul className="album-grid">
         {albums.slice(0, SHOWN).map((album) => {
           const ref =

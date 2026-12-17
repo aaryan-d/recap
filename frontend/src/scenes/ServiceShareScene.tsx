@@ -6,21 +6,23 @@ import { SceneShell } from "../components/SceneShell";
 import { formatCount, sourceLabel } from "../format";
 import type { SceneProps } from "../recapData";
 
-const SHARE_COLORS = ["#f2b544", "#7fb4ff", "#ff8a7a", "#6fd6c3", "#b78ae8"];
+// Vivid palette tuned for the black story pages: bright pink, white, deep
+// magenta, azure and light pink — all high-contrast against the page.
+const SHARE_COLORS = ["#ff4fa8", "#ffffff", "#d81b7c", "#29c4f0", "#ff9ecf"];
 
 export function ServiceShareScene({ data }: SceneProps) {
   const share = data.summary.stats.service_share;
 
   if (share.length === 0) {
     return (
-      <SceneShell kicker="Service share" heading="No source data">
+      <SceneShell kicker="Service share" heading="No source data" backdrop={6}>
         <p className="empty-note">No plays were recorded for this year.</p>
       </SceneShell>
     );
   }
 
   return (
-    <SceneShell kicker="Service share" heading="Where you listened">
+    <SceneShell kicker="Service share" heading="Where you listened" backdrop={6}>
       <ul className="share-list">
         {share.map((entry, i) => (
           <li key={entry.source_type}>
