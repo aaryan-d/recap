@@ -1,0 +1,20 @@
+[project]
+name = "media-wrapped-backend"
+version = "0.0.1"
+description = "Media Wrapped backend skeleton"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "alembic",
+    "apscheduler",
+    "httpx",
+    "ytmusicapi",
+    "plexapi",
+    "psycopg[binary]",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,24 @@
+# Skeleton compose file — not yet wired for a real deploy.
+# TODO: verify no collision on the TrueNAS host before deploying
+# (80/443/5432/3000 are common).
+services:
+  app:
+    build:
+      context: .
+      dockerfile: TODO.Dockerfile
+    env_file: .env
+    ports:
+      - "8080:8000" # TODO: verify no collision on the TrueNAS host
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: changeme # move to a Docker secret
+      POSTGRES_DB: recap
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5433:5432" # TODO: verify no collision on the TrueNAS host
+
+volumes:
+  db-data:
