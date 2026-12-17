@@ -17,3 +17,8 @@ secrets/
 
 # Tooling
 .pytest_cache/
+
+# TypeScript / build artifacts
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts

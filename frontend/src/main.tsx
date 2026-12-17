@@ -1,9 +1,10 @@
-// Skeleton entrypoint — placeholder render, no scenes/animations yet.
 import React from "react";
 import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <main>Media Wrapped — skeleton</main>
+    <App />
   </React.StrictMode>
 );
