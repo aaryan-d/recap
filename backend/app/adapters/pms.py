@@ -145,10 +145,11 @@ class PmsAdapter(BaseAdapter):
             "historyKey": history_key,
             "rating_key": item.get("ratingKey") or item.get("key"),
             "title": title,
-            # PMS history rows: parentTitle=artist, grandparentTitle=album
-            # (Plexopedia attribute table; TO VERIFY empirically).
-            "artist": item.get("parentTitle"),
-            "album": item.get("grandparentTitle"),
+            # PMS history rows (empirically verified on this server): the
+            # track's parent is its ALBUM and its grandparent is the ARTIST
+            # (natural Plex hierarchy Artist > Album > Track).
+            "artist": item.get("grandparentTitle"),
+            "album": item.get("parentTitle"),
             "duration_seconds": None,  # PMS history has no duration field — never impute
             "completion_percent": None,
             "player": None,
